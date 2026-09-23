@@ -1,0 +1,28 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "noEmit": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "types": ["vitest/globals", "node"],
+    "paths": {
+      "@": ["./src/*"]
+    }
+  },
+  // Library source + tests are typechecked. The build-tooling config files
+  // (rolldown.config.ts / vitest.config.ts) are deliberately excluded: they
+  // import @vitejs/plugin-vue, whose plugin type references a different vite
+  // than the one vitest resolves, producing a cross-package type clash that is
+  // unrelated to the renderer source. Those files are validated at build/test
+  // time instead. (See .ai/memory/decisions.md.)
+  "include": ["src/**/*", "tests/**/*"],
+  "exclude": ["node_modules", "dist", "vitest.config.ts", "rolldown.config.ts"]
+}

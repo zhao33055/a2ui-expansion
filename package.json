@@ -1,0 +1,27 @@
+{
+  "name": "a2ui-expansion",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+  },
+  "keywords": [],
+  "author": "JasonZhao",
+  "license": "ISC",
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.5.1",
+      "onFail": "download"
+    }
+  },
+  "packageManager": "pnpm@12.5.1",
+  "type": "module",
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^7.0.2",
+    "eslint": "^9.30.0",
+    "rolldown": "^1.2.7",
+    "prettier": "^3.8.4",
+    "vitest": "^4.1.8"
+  }
+}

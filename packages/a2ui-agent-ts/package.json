@@ -1,0 +1,77 @@
+{
+  "name": "agent-sdk-ts",
+  "version": "0.1.0",
+  "packageManager": "pnpm@12.5.1",
+  "description": "TypeScript implementation of the A2UI Agent SDK (ported from the official Python SDK) — prompt generation, response parsing, and validation for A2UI agents. Unofficial, community-maintained.",
+  "homepage": "https://github.com/JasonZhao/a2ui-expansion#readme",
+  "repository": {
+    "directory": "packages/a2ui-agent-ts",
+    "type": "git",
+    "url": "git+https://github.com/JasonZhao/a2ui-expansion.git"
+  },
+  "bugs": {
+    "url": "https://github.com/JasonZhao/a2ui-expansion/issues"
+  },
+  "keywords": [
+    "a2ui",
+    "agent",
+    "sdk",
+    "ui",
+    "llm"
+  ],
+  "license": "Apache-2.0",
+  "author": "JasonZhao <heqizhao@aliyun.com>",
+  "sideEffects": false,
+  "type": "module",
+  "main": "./dist/cjs/index.js",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/esm/index.js",
+      "require": "./dist/cjs/index.js"
+    },
+    "./parser": {
+      "types": "./dist/types/parser/index.d.ts",
+      "import": "./dist/esm/parser/index.js",
+      "require": "./dist/cjs/parser/index.js"
+    },
+    "./schema": {
+      "types": "./dist/types/schema/index.d.ts",
+      "import": "./dist/esm/schema/index.js",
+      "require": "./dist/cjs/schema/index.js"
+    },
+    "./a2a": {
+      "types": "./dist/types/a2a/index.d.ts",
+      "import": "./dist/esm/a2a/index.js",
+      "require": "./dist/cjs/a2a/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "src"
+  ],
+  "scripts": {
+    "build": "pnpm run clean && pnpm run build:types && pnpm run build:bundle",
+    "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\"",
+    "build:types": "tsc -p tsconfig.build.json",
+    "build:bundle": "rolldown --config rolldown.config.mjs && node -e \"const fs=require('fs');fs.writeFileSync('dist/cjs/package.json','{\\\"type\\\":\\\"commonjs\\\"}\\n')\"",
+    "test": "vitest run",
+    "test:conformance": "vitest run --project conformance",
+    "test:unit": "vitest run --project unit",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1",
+    "yaml": "^2.8.1"
+  },
+  "devDependencies": {
+    "gts": "^7.0.0"
+  }
+}

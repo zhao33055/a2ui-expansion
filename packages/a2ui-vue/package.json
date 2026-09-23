@@ -1,0 +1,94 @@
+{
+  "name": "a2ui-vue",
+  "version": "0.1.0",
+  "license": "Apache-2.0",
+  "description": "Vue 3 renderer for A2UI (Agent-to-User Interface) — adapted from the official React renderer. Unofficial, community-maintained.",
+  "homepage": "https://github.com/JasonZhao/a2ui-expansion#readme",
+  "repository": {
+    "directory": "packages/a2ui-vue",
+    "type": "git",
+    "url": "git+https://github.com/JasonZhao/a2ui-expansion.git"
+  },
+  "bugs": {
+    "url": "https://github.com/JasonZhao/a2ui-expansion/issues"
+  },
+  "author": "JasonZhao <heqizhao@aliyun.com>",
+  "keywords": [
+    "a2ui",
+    "vue",
+    "ai",
+    "agent",
+    "ui",
+    "renderer"
+  ],
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./v0_9": {
+      "import": {
+        "types": "./dist/v0_9/index.d.ts",
+        "default": "./dist/v0_9/index.js"
+      },
+      "require": {
+        "types": "./dist/v0_9/index.d.ts",
+        "default": "./dist/v0_9/index.cjs"
+      }
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": [
+    "*.css"
+  ],
+  "scripts": {
+    "dev": "rolldown -c --watch",
+    "build": "rolldown -c",
+    "typecheck": "vue-tsc --noEmit",
+    "preview": "rolldown -c --watch",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "eslint src",
+    "lint:fix": "eslint src --fix",
+    "clean": "rm -rf dist .tsbuildinfo"
+  },
+  "peerDependencies": {
+    "@a2ui/web_core": "^0.10.7",
+    "vue": "^3.4.0"
+  },
+  "dependencies": {
+    "@a2ui/web_core": "^0.10.7"
+  },
+  "devDependencies": {
+    "@a2ui/web_core": "^0.10.7",
+    "@eslint/js": "^9.30.0",
+    "@types/node": "^22.0.0",
+    "@vitejs/plugin-vue": "^6.0.0",
+    "@vue/test-utils": "^2.4.6",
+    "ajv": "^8.20.0",
+    "axe-core": "^4.13.0",
+    "eslint-plugin-vue": "^9.33.0",
+    "jsdom": "^25.0.1",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.35.0",
+    "vue": "^3.5.13",
+    "vue-tsc": "^2.2.0",
+    "yaml": "^2.9.1",
+    "zod": "^3.25.76"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
