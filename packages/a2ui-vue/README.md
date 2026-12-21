@@ -33,7 +33,7 @@ from `@a2ui/web_core`.
 ## Installation
 
 ```bash
-npm install a2ui-vue @a2ui/web_core
+npm install @zhao33055/a2ui-vue @a2ui/web_core
 ```
 
 `vue` (≥ 3.4) is a peer dependency — add it if you don't have it:
@@ -52,7 +52,7 @@ To use the v0.9 implementation, import from the versioned path (the root export
 `a2ui-vue` re-exports the same surface):
 
 ```typescript
-import {A2uiSurface, basicCatalog} from 'a2ui-vue/v0_9';
+import {A2uiSurface, basicCatalog} from '@zhao33055/a2ui-vue/v0_9';
 ```
 
 ## Quick Start
@@ -74,7 +74,7 @@ a sequence of hardcoded messages, and renders the resulting surface.
 <script setup lang="ts">
 import {onBeforeUnmount, onMounted, shallowRef} from 'vue';
 import {MessageProcessor} from '@a2ui/web_core/v0_9';
-import {A2uiSurface, basicCatalog} from 'a2ui-vue/v0_9';
+import {A2uiSurface, basicCatalog} from '@zhao33055/a2ui-vue/v0_9';
 
 // 1. Create the processor once.
 const processor = new MessageProcessor([basicCatalog], action => {
@@ -197,7 +197,7 @@ is **already resolved** (the Generic Binder ran before the SFC renders).
 <!-- MyProfile.vue -->
 <script setup lang="ts">
 import type {MyProfileApi} from './MyProfileApi';
-import type {ResolvedProps, VueA2uiComponentProps} from 'a2ui-vue/v0_9';
+import type {ResolvedProps, VueA2uiComponentProps} from '@zhao33055/a2ui-vue/v0_9';
 
 const props = defineProps<VueA2uiComponentProps<ResolvedProps<typeof MyProfileApi>>>();
 
@@ -229,7 +229,7 @@ const props = defineProps<VueA2uiComponentProps<ResolvedProps<typeof MyProfileAp
 Wrap the SFC in `createComponentImplementation` so the node layer can render it:
 
 ```typescript
-import {createComponentImplementation} from 'a2ui-vue/v0_9';
+import {createComponentImplementation} from '@zhao33055/a2ui-vue/v0_9';
 import {MyProfileApi} from './MyProfileApi';
 import MyProfileSFC from './MyProfile.vue';
 
@@ -248,7 +248,7 @@ For advanced cases where you want direct access to the raw
 context itself.
 
 ```typescript
-import {createBinderlessComponentImplementation} from 'a2ui-vue/v0_9';
+import {createBinderlessComponentImplementation} from '@zhao33055/a2ui-vue/v0_9';
 
 export const RawInspector = createBinderlessComponentImplementation(
   InspectorApi,

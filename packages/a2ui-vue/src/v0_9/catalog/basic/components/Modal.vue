@@ -36,7 +36,12 @@ This file is adapted from @a2ui/react (A2UI, https://github.com/a2ui-project/a2u
   accessibility_tree locator, which is keyed by id).
 -->
 <script lang="ts">
-export default {inheritAttrs: false};
+import type {DefineComponent} from 'vue';
+// Explicit annotation: without it the inferred merged component type references
+// zod internals (via the catalog APIs' ResolvedProps) and vue-tsc cannot emit a
+// portable .d.ts (TS2742 under pnpm). Props typing comes from <script setup>'s
+// defineProps and is unaffected.
+export default {inheritAttrs: false} as DefineComponent;
 </script>
 <script setup lang="ts">
 import {computed, ref} from 'vue';

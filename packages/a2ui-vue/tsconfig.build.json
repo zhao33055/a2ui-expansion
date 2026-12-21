@@ -1,0 +1,16 @@
+// Emit-only config for published type declarations (dist/**/*.d.ts).
+// Emits from `src` as rootDir so the layout matches package.json `exports`
+// (dist/index.d.ts, dist/v0_9/index.d.ts). Tests are excluded.
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "declaration": true,
+    "emitDeclarationOnly": true,
+    "declarationDir": "dist",
+    "rootDir": "src",
+    "types": ["node"]
+  },
+  "include": ["src/**/*"],
+  "exclude": ["node_modules", "dist", "**/*.test.ts", "**/*.test.tsx"]
+}

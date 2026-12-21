@@ -1,6 +1,9 @@
 {
-  "name": "a2ui-vue",
-  "version": "0.1.0",
+  "name": "@zhao33055/a2ui-vue",
+  "version": "0.1.1",
+  "publishConfig": {
+    "access": "public"
+  },
   "license": "Apache-2.0",
   "description": "Vue 3 renderer for A2UI (Agent-to-User Interface) — adapted from the official React renderer. Unofficial, community-maintained.",
   "homepage": "https://github.com/JasonZhao/a2ui-expansion#readme",
@@ -48,14 +51,16 @@
     }
   },
   "files": [
-    "dist"
+    "dist",
+    "NOTICE"
   ],
   "sideEffects": [
     "*.css"
   ],
   "scripts": {
     "dev": "rolldown -c --watch",
-    "build": "rolldown -c",
+    "build": "rolldown -c && vue-tsc -p tsconfig.build.json",
+    "prepack": "pnpm run build",
     "typecheck": "vue-tsc --noEmit",
     "preview": "rolldown -c --watch",
     "test": "vitest run",
@@ -69,7 +74,8 @@
     "vue": "^3.4.0"
   },
   "dependencies": {
-    "@a2ui/web_core": "^0.10.7"
+    "@a2ui/web_core": "^0.10.7",
+    "zod": "^3.25.76"
   },
   "devDependencies": {
     "@a2ui/web_core": "^0.10.7",
