@@ -2,14 +2,16 @@
  * Phase 3 Layer B: `sendDataModel` protocol feature.
  *
  * `createSurface.sendDataModel: true` flags the surface for data-model
- * reporting; `MessageProcessor.getClientDataModel()` aggregates exactly the
- * flagged surfaces' data models into the `A2uiClientDataModel` shape
- * (`{version, surfaces}`). Confirmed against web_core 0.10.7 source:
+ * reporting; `MessageProcessor.getRendererDataModel()` aggregates exactly the
+ * flagged surfaces' data models into the `{version, surfaces}` shape.
+ * (web_core 0.18 renamed this from `getClientDataModel()` — the old name is a
+ * deprecated alias — and widened the return type to
+ * `Record<string, unknown> | undefined`, so we narrow it locally.)
+ * Confirmed against web_core 0.18.0 source:
  *  - default is `false` (`processCreateSurfaceMessage`: `sendDataModel ?? false`,
  *    `SurfaceModel` ctor default `sendDataModel = false`);
- *  - `getClientDataModel(version = this.version)` defaults the version to the
- *    processor's configured version, which itself defaults to `'v0.9'`
- *    (constructor: `options?.version ?? 'v0.9'`);
+ *  - omitting `version` derives it from the flagged surfaces' protocol versions
+ *    (throwing on conflicts); passing a version filters surfaces by it;
  *  - it returns `undefined` (not an empty object) when no surface is flagged.
  */
 
@@ -35,6 +37,19 @@ async function settle(): Promise<void> {
 
 function buildProcessor(): MessageProcessor<VueComponentImplementation> {
   return new MessageProcessor([basicCatalog]);
+}
+
+/** Runtime shape of `getRendererDataModel()`; web_core 0.18 erased its typing. */
+interface RendererDataModel {
+  version: string;
+  surfaces: Record<string, unknown>;
+}
+
+function rendererDataModel(
+  processor: MessageProcessor<VueComponentImplementation>,
+  version = 'v0.9',
+): RendererDataModel | undefined {
+  return processor.getRendererDataModel(version) as RendererDataModel | undefined;
 }
 
 /** A form surface: Column → CheckBox (value bound to `/agreed`) + Button (action). */
@@ -72,7 +87,7 @@ describe('sendDataModel', () => {
     expect(processor.model.getSurface('hidden')!.sendDataModel).toBe(false);
 
     // Before any interaction the reported surface still appears, with its data.
-    let clientModel = processor.getClientDataModel('v0.9');
+    let clientModel = rendererDataModel(processor);
     expect(clientModel?.version).toBe('v0.9');
     expect(Object.keys(clientModel!.surfaces).sort()).toEqual(['reported']);
     expect(clientModel!.surfaces['reported']).toEqual({});
@@ -101,7 +116,7 @@ describe('sendDataModel', () => {
 
     // The written value is visible in the aggregated client data model, and
     // the unflagged surface stays out of it.
-    clientModel = processor.getClientDataModel('v0.9');
+    clientModel = rendererDataModel(processor);
     expect(clientModel!.surfaces['reported']).toEqual({agreed: true});
     expect(clientModel!.surfaces['hidden']).toBeUndefined();
 
@@ -112,7 +127,7 @@ describe('sendDataModel', () => {
   it('returns undefined when no surface has sendDataModel enabled', () => {
     const processor = buildProcessor();
     seedForm(processor, 'none', false);
-    expect(processor.getClientDataModel('v0.9')).toBeUndefined();
+    expect(rendererDataModel(processor)).toBeUndefined();
     processor.model.dispose();
   });
 });

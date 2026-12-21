@@ -42,9 +42,9 @@ npm install @zhao33055/a2ui-vue @a2ui/web_core
 npm install vue
 ```
 
-`@a2ui/web_core` must be **pinned to the same version the renderer resolves to**
-(0.10.x). The renderer and the host app must share a single protocol-core
-instance — install exactly one copy of `@a2ui/web_core`.
+`@a2ui/web_core` is a **peer dependency** (requires **0.18.x**) — the renderer
+and the host app must share a single protocol-core instance; install exactly one
+copy of `@a2ui/web_core`.
 
 ## Protocol Versioning
 
